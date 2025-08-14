@@ -4,7 +4,7 @@ import { doc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
 import Logo from './Logo';
 
-const VALID_BRANCH_CODES = ["BCE", "BME", "BEE", "MBT", "MEC", "ECE", "CSE", "EVE", "CHE", "CEN", "IT", "EEE"];
+const VALID_BRANCH_CODES = ["BCE", "BDS", "BCB", "MIS", "BIT", "BCS", "BKT", "MID", "MIC"];
 
 const getBranchFromRegNo = (regNo) => {    
     if (!regNo || typeof regNo !== 'string' || regNo.length < 7) return null;
@@ -17,7 +17,6 @@ const RegistrationForm = ({ user, onRegistrationComplete }) => {
     const [displayName, setDisplayName] = useState('');
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
